@@ -24,6 +24,30 @@
           "value": "若比例收敛，就能为按长度均匀抽样时有效延拓集填满候选奇偶区间的事件定义极限概率。"
         }
       },
+      "review": {
+        "boundary_cases": "At length two the unique prefix is (2, 3), its positive row is (1), both extension sets equal {1, 3, 5} and the proportion is one. The shift includes length two and permits every subsequent natural length.",
+        "correspondence": {
+          "conclusion": "There exists a real p to which all length-indexed proportions tend at infinity. The proof workspace also accepts a proof of the negation of this proposition.",
+          "correspondence": "The two-sided valid set lies in the finite candidate set by Corollaries 3 and 5, so Definition 8 identifies zero defect with the Lean set equality. The two real-cast counts give the source probability and m + 2 preserves the full tail.",
+          "definitions": "The integer difference triangle, left-edge test, sampled family, full extension set, right anti-diagonal, candidate parity set, interval-complete event and cardinality ratio agree with the source definitions.",
+          "hypotheses": "Each length is a natural number at least two. The sampled integer lists are strictly increasing, begin with (2, 3) and satisfy the Gilbreath predicate. The integer being tested as an extension may lie on either side of the last term or equal it.",
+          "reviewer": "site-review-iAkMT0iAp9-erXrBDR98CFhdruUuZMtZCQ0OnryP4Rk",
+          "scope": "This target covers §16(2)’s first question on the existence of a real limit. The paper poses the three distribution questions in the following sentence and the maximum-component question in §16(4).",
+          "source_statement": "Muney, arXiv:2606.23721v2, §16(2), printed and PDF p. 29, first question, asks whether the uniformly sampled zero-defect proportion p_n tends to a limit."
+        },
+        "dependencies": "The target imports Mathlib and defines the integer lists, sets and proportions directly. The source equivalence and existence of valid sample spaces use §1, Corollaries 3 and 5, Definition 8 and Theorem 15.",
+        "domains": "The sequence lengths and row indices are natural numbers. Sequence entries and extensions are integers. The finite-family counts are natural numbers and the ratio and its limit are real numbers.",
+        "evidence": {
+          "audit_sha256": "b64caa6148a50f03a29aaf53a6133f95132b5385635b5263d6ce13a035112792",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9755f3d8f3ce17fd9a95db3c6259c297f8d559e60b66c501e58c0af6f188c5e0"
+        },
+        "nonvacuity": "Start with the singleton length-two family. Truncating an eligible extended list preserves the tests on its prefix. Each eligible prefix has finitely many valid integer extensions by Corollary 3 and at least one strictly increasing extension by Theorem 15, giving a finite nonempty sample space at every length.",
+        "preparer": "site-publication-551d5ad79ba608ecc392e8d08acc3e14f795b870",
+        "reviewer": "site-review-iAkMT0iAp9-erXrBDR98CFhdruUuZMtZCQ0OnryP4Rk",
+        "source_sha256": "d8b021cacc1f78b59085f4a170895d4f7396ae6069ffaf10d19166a39edcd243",
+        "target_digest": "b07dedd363c3898de3855e526070c2e0af7fac9fa2cd1cdf17443382408a72c8"
+      },
       "source": {
         "authors": [
           "Leila Muney"
@@ -34,7 +58,7 @@
         "revision": "551d5ad79ba608ecc392e8d08acc3e14f795b870",
         "sha256": "d8b021cacc1f78b59085f4a170895d4f7396ae6069ffaf10d19166a39edcd243"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b07dedd363c3898de3855e526070c2e0af7fac9fa2cd1cdf17443382408a72c8"
     }
   }

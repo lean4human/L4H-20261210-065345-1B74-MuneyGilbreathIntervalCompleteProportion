@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For a length-two list the test checks exactly the first difference. The appended length-three list also tests its bottom singleton row.",
+      "clause": "difference-triangle-and-gilbreath",
+      "conclusion": "Every positive-row left entry equals one exactly when the predicate is satisfied. The predicate is used for both the sampled prefix and the list obtained by appending a candidate.",
+      "definitions": "Row zero is the input list. Zipping a row with its tail and taking the absolute integer difference at each pair gives the next row in the source recurrence.",
+      "dependencies": "List.zipWith, List.tail and List.head? implement the finite recurrence and its left edge with integer absolute value from Mathlib.",
+      "hypotheses": "The input is a finite list over the integers. The Gilbreath predicate imposes the left-edge condition, and the admissible-family predicate supplies the initial pair and order.",
+      "nonvacuity": "At the checked indices the rows are nonempty because each iteration shortens a nonempty row by one. In particular the seed list [2, 3] has left entry 1 in its first difference row.",
+      "quantifiers": "For every positive row index r below the list length, the test requires its leftmost entry to equal one. The adjacent-difference operation covers every position for which two terms of the previous row exist.",
+      "scope_and_credit": "Muney’s §1 and Figure 1 define the triangle and its left edge for arbitrary finite integer sequences. The classical prime-sequence conjecture has its own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2, an empty tail gives the unique list [2, 3]. The shift m + 2 includes this endpoint and all greater lengths.",
+      "clause": "uniformly-sampled-family",
+      "conclusion": "These are exactly the conditions for belonging to the uniformly sampled family and hence for belonging to the denominator of the proportion.",
+      "definitions": "List length, pairwise strict order, the initial pair encoded by a tail, and the Gilbreath predicate define precisely the family denoted by G_n.",
+      "dependencies": "The admissibility predicate supplies the sample space used by Set.ncard. Its mathematical finiteness and nonemptiness follow from the source extension bound and endpoint validity.",
+      "hypotheses": "Lengths are at least two, entries are integers, order is strictly increasing, and the first two entries are fixed to two and three.",
+      "nonvacuity": "The seed is a singleton. Corollary 3 bounds extensions of each eligible prefix, and Theorem 15 supplies an upper endpoint strictly larger than the last term since the right-edge sum is nonnegative. Every longer eligible list extends an eligible prefix because the earlier triangle entries are unchanged. Induction gives finite nonempty families.",
+      "quantifiers": "For each natural length at least two the sample space consists of every list satisfying the displayed predicate. Each eligible list is counted once.",
+      "scope_and_credit": "The definition of G_n comes from Muney’s §1 on p. 2. The source’s shifted families and small-gap probability models are separately described.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For S = (2, 3), the valid appended integers are 1, 3 and 5, so both a smaller term and a repeated last term can belong to K_S.",
+      "clause": "all-integer-valid-extensions",
+      "conclusion": "Membership in validExtensions is exactly membership in the source’s full K_S. Its elements contribute to the interval-completeness comparison.",
+      "definitions": "Appending a singleton and checking the Gilbreath predicate on the extended list implements K_S from §1.",
+      "dependencies": "This definition uses List append and the same positive-row test as the prefix. The increasing-only extension subset is used in the finiteness argument for the families.",
+      "hypotheses": "Strict increase belongs to the sampled prefix. The append test asks exactly for the Gilbreath property of the extended list, with k in the whole integer domain.",
+      "nonvacuity": "The two endpoints from Theorem 15 are valid for every eligible prefix. Corollary 3 bounds the full extension set in a finite integer interval.",
+      "quantifiers": "For a fixed eligible prefix the comprehension ranges over every integer appended value k.",
+      "scope_and_credit": "Muney’s p. 2 definition of K_S uses all integers. The notation guide on p. 3 gives a distinct symbol for the increasing extension subset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length two the right anti-diagonal contains just the apex 1, so the radius is 2 and the candidate integers are 1, 3 and 5.",
+      "clause": "right-anti-diagonal-and-candidate-set",
+      "conclusion": "The bound is inclusive with radius A(S) plus one. Divisibility of k minus the last entry by two is the same as congruence to that entry modulo two.",
+      "definitions": "Positive row i has length n minus i and rightmost entry s at column n minus i with superscript i. The range starts its lookup at row 1 and ends at row n minus 1. The candidate set uses the last entry of the input as center.",
+      "dependencies": "The list range and rightmost lookups encode the anti-diagonal. Corollaries 3 and 5 place every true integer extension within this bounded parity set.",
+      "hypotheses": "The sampled prefix has length at least two, so its last entry and all the selected row endings exist. The option defaults therefore do not change the source values.",
+      "nonvacuity": "All positive-row entries are nonnegative absolute differences. The center therefore satisfies the bound and parity, and the integer radius gives a finite candidate set.",
+      "quantifiers": "For each eligible prefix the sum takes one rightmost entry in each positive row and the candidate comprehension ranges over every integer.",
+      "scope_and_credit": "The notation is Muney’s §1.2 on p. 3 and her Definition 6 on p. 11. The candidate set is distinguished in §4 from the independently signed-sum set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first length the sets both equal {1, 3, 5}. At length five Theorem 24 gives a defective sequence, showing that the event need not occur for every family member.",
+      "clause": "zero-defect-event",
+      "conclusion": "The source event h(S) = 0 is equivalent to equality of the full extension set and the candidate set. The target uses this equality only within the eligible family.",
+      "definitions": "Definition 8 counts the holes in the finite difference C_S minus K_S. The difference has size zero exactly when every candidate is valid.",
+      "dependencies": "The equivalence follows from the finite candidate bound, extension parity and Definition 8. Theorem 20 offers a criterion for the same event on a fixed sequence.",
+      "hypotheses": "Corollaries 3 and 5 give the reverse inclusion K_S contained in C_S for every sampled prefix, matching the premise used for the equivalence.",
+      "nonvacuity": "The finite candidate set makes its hole count zero exactly when it has no holes. Table 1 records both complete and defective prefixes at length five.",
+      "quantifiers": "For each admissible prefix, intervalComplete tests equality of the two sets of integers, which requires precisely the same integer members on each side.",
+      "scope_and_credit": "Muney defined the defect and interval completeness in §4. Her fixed-sequence criterion in §9 gives the event tested in this proportion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the counts are one and one, giving p_2 = 1. At n = 10 Table 1 gives numerator 237073 and denominator 559127.",
+      "clause": "uniform-proportion",
+      "conclusion": "The ratio equals p_n as written in §16(2) since N_n is the family size and the numerator membership condition is equivalent to h(S) = 0.",
+      "definitions": "The two Set.ncard expressions count the sample space and the zero-defect subfamily. Casting both counts to the reals before division gives the uniform probability.",
+      "dependencies": "The ratio uses the admissible-family predicate, the zero-defect equivalence from Definition 8, and real division of the natural cardinalities.",
+      "hypotheses": "Uniform sampling is performed on the family at the current length, and the eligibility and interval-completeness predicates decide which lists contribute to the numerator.",
+      "nonvacuity": "The denominator is positive and finite by prefix induction. The numerator is a subset of that finite sample space, so both Set.ncard values are the intended cardinalities.",
+      "quantifiers": "For each source length n, the denominator counts all admissible sequences and the numerator counts exactly the admissible sequences that are interval-complete.",
+      "scope_and_credit": "Muney defines this proportion in §16(2) and tabulates the counts in §14. The OEIS attribution for the family sizes remains as described in §14.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index m = 0 gives n = 2, and increasing m tends to infinity with no missing source lengths. The paper’s finite computed range is included.",
+      "clause": "existence-of-a-real-limit",
+      "conclusion": "The proposition is the affirmative answer to whether p_n converges to a real limit. A proof of its negation would give the negative answer to that same question.",
+      "definitions": "Real convergence is expressed by Tendsto from Filter.atTop to nhds p. The natural shift m + 2 reindexes the entire source range n at least two.",
+      "dependencies": "The conclusion uses the cardinality ratio above and Mathlib’s real neighborhood and natural atTop filters. No convergence premise is built into the definition.",
+      "hypotheses": "Each term uses the uniform proportion for the corresponding finite nonempty family. Every natural m gives a source length and each source length occurs.",
+      "nonvacuity": "A well-defined probability sequence lying in [0, 1] is supplied at every index. Its boundedness alone leaves convergence as a substantive assertion.",
+      "quantifiers": "There is an existential quantifier over a single real limit p. Tendsto requires convergence along the entire natural index sequence at infinity.",
+      "scope_and_credit": "Muney’s §16(2), first question, asks for existence of a limit. The three distribution questions in the following sentence and the maximum in item (4) have their own targets.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9755f3d8f3ce17fd9a95db3c6259c297f8d559e60b66c501e58c0af6f188c5e0",
+  "repository": "lean4human/L4H-20261210-065345-1B74-MuneyGilbreathIntervalCompleteProportion",
+  "reviewer_operation": "site-review-iAkMT0iAp9-erXrBDR98CFhdruUuZMtZCQ0OnryP4Rk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English statement and both decoded translations give the probability and first question in §16(2) of Muney’s fixed v2. Sections 1 and 1.2, Corollaries 3 and 5 and Definitions 6 and 8 specify the object counted and explain the replacement of zero defect by set equality. Theorem 15 and the length-two seed justify the finite nonempty denominator at every length. The real limit quantifier with the shift m + 2 represents every length in the source. The adjacent distribution questions belong to the next sentence of item (2), and the separate TrureTuring result on the maximum number of components belongs to item (4).",
+  "source_digest": "d8b021cacc1f78b59085f4a170895d4f7396ae6069ffaf10d19166a39edcd243",
+  "target_id": "proposition"
+}
