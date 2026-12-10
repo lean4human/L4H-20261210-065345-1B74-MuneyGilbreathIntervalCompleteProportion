@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065345-1B74-MuneyGilbreathIntervalCompleteProportion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p_n=\\#\\{S\\in\\mathcal G_n:h(S)=0\\}/\\#\\mathcal G_n$, the proportion of interval-complete sequences when $S$ is sampled uniformly from $\\mathcal G_n$. Does $(p_n)_{n\\ge 2}$ converge in $\\mathbb R$ as $n\\to\\infty$?",
+          "title": "Muney’s interval-complete proportion question for Gilbreath sequences",
+          "value": "Convergence would give a limiting probability that the full valid-extension set fills its candidate parity interval under uniform sampling at each length."
+        },
+        "zh": {
+          "statement": "令 $p_n=\\#\\{S\\in\\mathcal G_n:h(S)=0\\}/\\#\\mathcal G_n$，即从 $\\mathcal G_n$ 均匀抽取的序列为区间完备的概率。当 $n\\to\\infty$ 时，实数列 $(p_n)_{n\\ge 2}$ 是否收敛？",
+          "title": "Muney 的 Gilbreath 序列区间完备比例收敛问题",
+          "value": "若比例收敛，就能为按长度均匀抽样时有效延拓集填满候选奇偶区间的事件定义极限概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leila Muney"
+        ],
+        "locator": "§16, Open questions, item (2), first question, “Does $p_n$ tend to a limit?”, printed p. 29 (PDF p. 29).",
+        "path": "README.md",
+        "prior_credit": "Leila Muney posed convergence of $p_n$ in §16(2). Her Theorem 20 gives a criterion for individual sequences to satisfy $K_S=C_S$. Her Table 1 gives the counts used to compute $p_n$ through $n=10$.",
+        "revision": "551d5ad79ba608ecc392e8d08acc3e14f795b870",
+        "sha256": "d8b021cacc1f78b59085f4a170895d4f7396ae6069ffaf10d19166a39edcd243"
+      },
+      "state": "preparing",
+      "target_digest": "b07dedd363c3898de3855e526070c2e0af7fac9fa2cd1cdf17443382408a72c8"
+    }
+  }
 }
